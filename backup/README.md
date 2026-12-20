@@ -1,5 +1,5 @@
 # avnav-backup-plugin
-A plugin for AvNav to allow backup of user data and configuration via user app
+A plugin for AvNav to allow backup of user data and configuration via user app.
 
 This App will create a zipped copy of AvNav user data and configuration like tracks, routes, layouts
 and installed plugins.<br>
