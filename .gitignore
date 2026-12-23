@@ -1,1 +1,4 @@
-erzeuge_zip.bat
+erzeuge_zip.py
+erzeuge_zip.py.bak
+.gitignore.bak
+archiv
