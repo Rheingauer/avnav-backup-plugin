@@ -74,7 +74,7 @@ class Plugin(object):
         return int(mb * 1024 * 1024)
 
     def generate_not_included_text(self, max_size, dateiliste):
-        zeile1 = "The following large files are not included in this backup"
+        zeile1 = "Map files (.gemf and .mbtiles) and the following large files are not included in this backup"
         zeile2 = "because exceeding the maximum file size of " + str(int(max_size / 1048576)) + " Mbytes:"
         zeilen = [zeile1, zeile2, " "] + dateiliste
         inhalt = "\n".join(zeilen) + "\n"
@@ -141,6 +141,7 @@ class Plugin(object):
                             continue
 
                         if relativer_pfad.parts[0] == "charts" and self.CHART_MUSTER.search(relativer_pfad.name):
+                            ignore_liste.append(str(relativer_pfad))
                             continue
 
                         if self.BACKUP_MUSTER.match(datei.name):
