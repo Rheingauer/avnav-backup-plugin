@@ -73,10 +73,11 @@ class Plugin(object):
             mb = self.DEFAULT_MAX_MB
         return int(mb * 1024 * 1024)
 
-    def generate_not_included_text(self, max_size, dateiliste):
-        zeile1 = "Map files (.gemf and .mbtiles) and the following large files are not included in this backup"
+    def generate_not_included_text(self, max_size, dateiliste, chartliste):
+        zeile1 = "The following large files are not included in this backup"
         zeile2 = "because exceeding the maximum file size of " + str(int(max_size / 1048576)) + " Mbytes:"
-        zeilen = [zeile1, zeile2, " "] + dateiliste
+        chart1 = "The following chart files are not included in this backup:"
+        zeilen = [zeile1, zeile2, " "] + dateiliste + [" ", " ", chart1, " "] + chartliste
         inhalt = "\n".join(zeilen) + "\n"
         return inhalt
  
@@ -121,6 +122,7 @@ class Plugin(object):
             zip_pfad = self.ZIEL_ORDNER / f'backup_{zeitstempel_datei}.zip'
             max_groesse_bytes = self._get_max_bytes()
             ignore_liste=[]
+            chart_liste=[]
             not_included_text=""
             self.file_count = 0
 
@@ -141,7 +143,7 @@ class Plugin(object):
                             continue
 
                         if relativer_pfad.parts[0] == "charts" and self.CHART_MUSTER.search(relativer_pfad.name):
-                            ignore_liste.append(str(relativer_pfad))
+                            chart_liste.append(str(relativer_pfad))
                             continue
 
                         if self.BACKUP_MUSTER.match(datei.name):
@@ -154,7 +156,7 @@ class Plugin(object):
                         zipf.write(datei, arcname=relativer_pfad)
                         self.file_count +=1
             
-                not_included_text = self.generate_not_included_text(max_groesse_bytes, ignore_liste)
+                not_included_text = self.generate_not_included_text(max_groesse_bytes, ignore_liste, chart_liste)
                 zipf.writestr("files_not_included_in_this_backup.txt", not_included_text)
 
             zeit_status = datetime.now().strftime('%Y-%m-%d at %H:%M')
