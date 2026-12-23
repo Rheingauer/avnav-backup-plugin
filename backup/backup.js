@@ -61,6 +61,21 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // App Version abfragen
+    async function getVersion() {
+        try {
+            const response = await fetch("./plugin.json");
+            if (!response.ok) {
+                throw new Error(`HTTP-Fehler: ${response.status}`);
+            }
+            const data = await response.json();
+			console.log("Backup Plugin Version " + data.version);
+        } catch (err) {			
+     		console.log(err);
+		}        
+	}
+    getVersion();
+	
     // Initialen Status direkt beim Laden der Seite prüfen
     loadStatus();
 
