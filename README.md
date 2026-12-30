@@ -12,3 +12,8 @@ AvNav "CSS, JS, User Apps" page. Otherwise, use any sftp-client to download.
 *Restore* is not part of this app. Basically you can unzip the backup file over an existing e.g. new AvNav installation 
 and have exactly the configuration and data as when you created the backup. File transfer and commandline tools 
 knowledge is needed, but AI will help you;-)
+
+## License & Disclaimer
+This plugin is licensed under the **MIT License** (same as [AvNav](https://github.com)) – see the [LICENSE](LICENSE) file for details.
+
+**Disclaimer:** This software is provided "as is" without warranty of any kind. Do not rely solely on this software for navigation.
